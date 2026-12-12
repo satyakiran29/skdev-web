@@ -66,6 +66,11 @@ export default function AppCard({ app }) {
                   <span className="status-dot" /> Releasing {app.releaseDate || '25 Dec'}
                 </span>
               )}
+              {app.status === 'development' && (
+                <span className="tech-badge positive">
+                  <span className="status-dot" /> In Development
+                </span>
+              )}
               {app.id === 'gwalls' && (
                 <span className="tech-badge" style={{ color: 'var(--text-muted)' }}>
                   Discontinued
@@ -79,7 +84,7 @@ export default function AppCard({ app }) {
               </p>
             )}
 
-            {avgRating && app.status !== 'upcoming' && (
+            {avgRating && app.status !== 'upcoming' && app.status !== 'development' && (
               <div
                 style={{
                   display: 'flex',

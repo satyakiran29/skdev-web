@@ -52,6 +52,14 @@ export const UPCOMING_TRAILERS = [
     link: '/apps/anify',
   },
   {
+    id: 'upcoming-pockio-preview',
+    title: 'Pockio — Offline Expense & Sub Tracker Preview',
+    subtitle: 'Under-5-second quick add, offline ML Kit receipt OCR, 9 widgets & encrypted backups.',
+    eta: 'In Development',
+    tag: 'Upcoming App',
+    link: '/apps/pockio',
+  },
+  {
     id: 'upcoming-aniset-showcase',
     title: 'Aniset 2.0 — Anime KWGT & KLWP Pack Preview',
     subtitle: 'Redesigned widget packs, live wallpapers, and color customization walkthrough.',

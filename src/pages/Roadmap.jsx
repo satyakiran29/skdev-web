@@ -9,7 +9,8 @@ import {
   Send,
   Palette,
   Lightbulb,
-  Smartphone
+  Smartphone,
+  ArrowRight
 } from 'lucide-react';
 import SEO from '../components/SEO';
 import { useToast } from '../context/ToastContext';
@@ -17,6 +18,7 @@ import skdevbanner from '../assets/skdev-banner.webp';
 import anifyIcon from '../assets/anify/anifyicon_new.webp';
 import anisetIcon from '../assets/Aniset_logo.webp';
 import milkyIcon from '../assets/milky/milky-icon.webp';
+import pockioIcon from '../assets/pockio/pockio-icon.webp';
 
 export default function Roadmap() {
   const toast = useToast();
@@ -144,6 +146,20 @@ export default function Roadmap() {
       eta: '25 December 2026',
       progress: 95,
     },
+    {
+      id: 5,
+      title: 'Pockio — Offline Expense & Sub Tracker',
+      targetApp: 'Pockio',
+      category: 'in-progress',
+      categoryLabel: 'In Development',
+      priority: 'Google Play Release Prep',
+      app: 'Pockio',
+      appIcon: pockioIcon,
+      appLink: '/apps/pockio',
+      description: 'Fast 100% offline expense, budget, and subscription tracker (com.skdev.pockio) with zero login, zero ads, and stripped INTERNET permissions. Features under-5-second Quick Add, on-device ML Kit bill/UPI screenshot OCR, 9 customizable Material You widgets with App Lock privacy, 18 languages including native numerals, and AES-256-GCM JSON backups.',
+      eta: 'Coming Soon',
+      progress: 85,
+    },
   ];
 
   const filteredMilestones = selectedYear === 'All'
@@ -181,8 +197,8 @@ export default function Roadmap() {
     <div className="container animate-fade-in" style={{ paddingTop: '48px', paddingBottom: '64px' }}>
       <SEO
         title="Developer Journey & Public Roadmap"
-        description="Explore the evolution of SKDev and track live development sprints for Anify v1.1.7, Aniset 2.0, Aniset Pro, and Milky Launcher."
-        keywords="skdev roadmap, anify 1.1.7, aniset 2.0, aniset pro, milky launcher, android indie developer, android widgets development, transparent indie dev"
+        description="Explore the evolution of SKDev and track live development sprints for Anify v1.1.7, Pockio, Aniset 2.0, Aniset Pro, and Milky Launcher."
+        keywords="skdev roadmap, anify 1.1.7, pockio expense tracker, aniset 2.0, aniset pro, milky launcher, android indie developer, android widgets development, transparent indie dev"
         canonical="/roadmap"
         image={skdevbanner}
         jsonLd={roadmapJsonLd}
@@ -224,7 +240,7 @@ export default function Roadmap() {
                 Active sprint progress and planned features.
               </p>
               <span className="tech-badge">
-                <Clock size={11} /> Updated: December 13, 2026 at 12:45 AM IST
+                <Clock size={11} /> Updated: December 13, 2026 at 12:48 AM IST
               </span>
             </div>
           </div>
@@ -338,6 +354,24 @@ export default function Roadmap() {
                   <span>Target: {item.eta}</span>
                   <span style={{ color: 'var(--text-secondary)' }}>{item.priority}</span>
                 </div>
+
+                {item.appLink && (
+                  <div style={{ marginTop: '12px' }}>
+                    <NavLink
+                      to={item.appLink}
+                      style={{
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '6px',
+                        fontSize: '0.825rem',
+                        fontWeight: 500,
+                        color: 'var(--accent-primary)',
+                      }}
+                    >
+                      View {item.targetApp} details <ArrowRight size={13} className="card-arrow" />
+                    </NavLink>
+                  </div>
+                )}
               </div>
             </div>
           ))}

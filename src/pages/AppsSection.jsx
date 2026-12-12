@@ -27,8 +27,8 @@ export default function AppsSection() {
     <div className="container animate-fade-in" style={{ paddingTop: '48px', paddingBottom: '64px' }}>
       <SEO
         title="Android Apps & Widgets"
-        description="Browse all Android apps by SKDev — featuring Anify, Milky Launcher, Aniset, and Gwalls."
-        keywords="android apps, milky launcher, jetpack compose launcher, anify, aniset, kwgt widgets, klwp live wallpapers, sticker studio, focus lock, android 16, personalization apps, indie android developer"
+        description="Browse all Android apps by SKDev — featuring Anify, Milky Launcher, Pockio, Aniset, and Gwalls."
+        keywords="android apps, milky launcher, pockio, offline expense tracker, jetpack compose launcher, anify, aniset, kwgt widgets, klwp live wallpapers, sticker studio, focus lock, android 16, personalization apps, indie android developer"
         canonical="/apps"
         image={skdevbanner}
         jsonLd={collectionJsonLd}

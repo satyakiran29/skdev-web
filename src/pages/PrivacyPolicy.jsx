@@ -30,7 +30,7 @@ export default function PrivacyPolicy() {
               Information Collection and Usage
             </h3>
             <p>
-              Our personalization apps (Aniset, Anify, and Milky Launcher) prioritize local on-device operation. Milky Launcher requires zero internet permissions and operates strictly offline.
+              Our personalization and utility apps (Aniset, Anify, Milky Launcher, and Pockio) prioritize local on-device operation. Milky Launcher and Pockio strip internet permissions and operate strictly offline, keeping all launcher data, financial ledgers, and on-device ML Kit receipt OCR processing locally on your device.
             </p>
             <p>
               Anify is free and ad-supported; AdMob SDK may collect standard anonymized diagnostic information to deliver relevant ads in accordance with Google Play policies.

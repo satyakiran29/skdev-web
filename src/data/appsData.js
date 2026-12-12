@@ -25,6 +25,10 @@ import milkyScreenshot from '../assets/milky/home_screen.png';
 import milkyLogo from '../assets/milky/logo.svg';
 import milkyBanner from '../assets/app_bannners/milky.webp';
 
+// Pockio images
+import pockioIcon from '../assets/pockio/pockio-icon.webp';
+import pockioBanner from '../assets/app_bannners/pockio.webp';
+
 
 export const appsData = [
   {
@@ -392,6 +396,117 @@ export const appsData = [
           "Secure banking, gallery, and messaging apps behind fingerprint or PIN.",
           "Discreet pattern lock with anti-peek shielding.",
           "100% on-device cryptographic verification using Android BiometricPrompt."
+        ]
+      }
+    ],
+    reviews: []
+  },
+  {
+    id: "pockio",
+    name: "Pockio (In Development)",
+    status: "development",
+    packageName: "com.skdev.pockio",
+    releaseDate: "Under Development",
+    tagline: "Fast offline expense, budget & subscription tracker. 100% private, no login.",
+    banner: pockioBanner,
+    previewBanner: pockioBanner,
+    screenshot: pockioBanner,
+    description: "Track every rupee in under 5 seconds — completely offline, private, and with zero login required. Built for students, job holders, and anyone who wants clear control over their money without handing data to cloud servers or ad networks. Free with zero ads.",
+    shortDesc: "Fast offline expense, budget & subscription tracker. 100% private, no login.",
+    requiresAndroid: "Offline · Android",
+    icon: pockioIcon,
+    playStoreLink: "Coming Soon",
+    telegramLink: "https://t.me/skdev29",
+    privacyPromise: "Zero INTERNET, CAMERA, or storage permissions. Ledger data stays offline on your device with zero ads, zero analytics, and zero SMS/email scraping.",
+    highlights: [
+      "100% offline & zero login required — free with zero ads",
+      "Zero INTERNET, CAMERA, or storage permissions",
+      "Under-5-second Quick Add keypad with merchant keyword rules",
+      "On-device ML Kit receipt & UPI screenshot OCR (images never leave your phone)",
+      "Subscription tracker, renewal calendar & Cancel Helper check-ins",
+      "9 Material You home-screen widgets with App Lock privacy",
+      "18 languages & native script numerals (including RTL Urdu & Arabic)",
+      "Month-End & Year-End Wrap-Up summary & Safe-to-Spend-Today",
+      "Encrypted JSON backup (AES-256-GCM / PBKDF2), RFC-4180 CSV & PDF exports"
+    ],
+    features: [
+      {
+        icon: "zap",
+        title: "Under-5-Second Quick Add & Smart Dashboard",
+        subtitle: "Fast transaction entry built around your daily Cash, UPI, Bank, and Card accounts.",
+        points: [
+          "Amount keypad opens first with last-used account and category preselected, plus merchant keyword rules.",
+          "Safe-to-Spend-Today calculation factoring in monthly budgets and upcoming bills or subscriptions.",
+          "Redesigned Precision Emerald & Slate UI with a detached floating dock and toggleable frosted Glass Mode."
+        ]
+      },
+      {
+        icon: "camera",
+        title: "On-Device Receipt & UPI Screenshot OCR",
+        subtitle: "Pre-fill expenses offline using bundled ML Kit text recognition.",
+        points: [
+          "Snap a bill, import up to 10 receipts from gallery in a queue, or share a UPI screenshot directly into Pockio.",
+          "Extracts amount, date, and merchant note for review before saving — runs strictly on-device.",
+          "Optional local-only receipt photo attachments remain excluded from backups and are never uploaded."
+        ]
+      },
+      {
+        icon: "bell",
+        title: "Subscription Tracker & Cancel Helper",
+        subtitle: "Stay ahead of OTT plans, SIPs, rent, gym fees, and insurance renewals.",
+        points: [
+          "Normalized monthly & yearly recurring cost totals, due-in-next-7-days strip, and full renewal calendar.",
+          "Free-trial ending warnings and price-hike history alerts before you get billed.",
+          "Monthly 'Still using this?' check-ins with quick cancel links and projected annual savings."
+        ]
+      },
+      {
+        icon: "layout-grid",
+        title: "9 Customizable Home-Screen Widgets",
+        subtitle: "Glanceable Material You widgets with built-in App Lock privacy.",
+        points: [
+          "Quick Add (1x1 / 2x1 / 4x1), Today's Spend & Safe-to-Spend, Month Budget progress, and Balance with privacy eye toggle.",
+          "Scrollable Recent Transactions, 7-Day/Category Spending Chart, Upcoming Subscriptions, Savings Goal, and Streak & Tip widgets.",
+          "Protected widgets automatically mask balances when App Lock is enabled and never leak private notes."
+        ]
+      },
+      {
+        icon: "languages",
+        title: "18 Languages & Native Script Numerals",
+        subtitle: "Per-app language switching with full RTL and Indian numeral support.",
+        points: [
+          "Supports English, Hindi, Telugu, Tamil, Marathi, Bengali, Gujarati, Kannada, Malayalam, Punjabi, Odia, Urdu (RTL), Spanish, French, Portuguese (Brazil), Indonesian, Arabic (RTL), and German.",
+          "Choose Latin or native script numerals alongside Indian or Western number grouping with zero data loss."
+        ]
+      },
+      {
+        icon: "pie-chart",
+        title: "Reports, Budgets, Goals & Wrap-Up Cards",
+        subtitle: "Understand monthly spending habits without cloud analytics.",
+        points: [
+          "Monthly and category budgets with local 80% and 100% spending alerts, plus savings goals and lent/borrowed partial settlements.",
+          "Dismissible Month-End & Year-End Wrap-Up card showing top categories, biggest expense, comparisons, and savings.",
+          "Instant search, filters by account/category/date/amount, swipe-to-delete with Undo, and category/bar charts."
+        ]
+      },
+      {
+        icon: "database",
+        title: "Encrypted JSON (v4), CSV & PDF Exports",
+        subtitle: "Portable backups under your control via Android Storage Access Framework.",
+        points: [
+          "Backup and restore v4 JSON archives with SHA-256 integrity checksums and optional AES-256-GCM encryption (PBKDF2-HMAC-SHA256, 600,000 iterations).",
+          "Restores language, numeral, widget, glass mode, and wrap-up preferences cleanly while keeping receipt photos strictly local.",
+          "Export localized RFC-4180 CSV spreadsheets or formatted monthly PDF reports anytime."
+        ]
+      },
+      {
+        icon: "lock",
+        title: "Strict Offline Privacy Architecture",
+        subtitle: "Zero tracking, zero ads, and stripped network permissions.",
+        points: [
+          "Strips android.permission.INTERNET via manifest merge rules and requires zero CAMERA or storage permissions.",
+          "No analytics SDKs, no cloud auto-backup, and zero SMS/email/notification-listener scraping.",
+          "100% of features are free and unlocked; optional support tips process exclusively through Google Play Billing."
         ]
       }
     ],

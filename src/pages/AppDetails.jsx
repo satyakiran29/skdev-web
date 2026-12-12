@@ -33,7 +33,15 @@ import {
   Sliders,
   Settings,
   RefreshCw,
-  Grid as GridIcon
+  Grid as GridIcon,
+  Hammer,
+  Camera,
+  Bell,
+  LayoutGrid,
+  Languages,
+  PieChart,
+  Database,
+  ArrowRight
 } from 'lucide-react';
 import QRCode from 'react-qr-code';
 
@@ -52,6 +60,12 @@ const renderFeatureIcon = (iconName) => {
     case 'sliders': return <Sliders {...iconProps} />;
     case 'settings': return <Settings {...iconProps} />;
     case 'refresh-cw': return <RefreshCw {...iconProps} />;
+    case 'camera': return <Camera {...iconProps} />;
+    case 'bell': return <Bell {...iconProps} />;
+    case 'layout-grid': return <LayoutGrid {...iconProps} />;
+    case 'languages': return <Languages {...iconProps} />;
+    case 'pie-chart': return <PieChart {...iconProps} />;
+    case 'database': return <Database {...iconProps} />;
     default:
       if (typeof iconName === 'string' && iconName.length <= 4) {
         return <span style={{ fontSize: '1.1rem' }}>{iconName}</span>;
@@ -148,7 +162,7 @@ export default function AppDetails() {
     '@type': 'SoftwareApplication',
     name: app.name,
     description: app.description,
-    applicationCategory: 'PersonalizationApplication',
+    applicationCategory: app.id === 'pockio' ? 'FinanceApplication' : 'PersonalizationApplication',
     operatingSystem: app.requiresAndroid || 'Android 7.0+',
     url: `https://skdev.psatyakiran.in/apps/${app.id}`,
     image: app.previewBanner || app.banner || app.screenshot || app.icon,
@@ -159,9 +173,12 @@ export default function AppDetails() {
     },
     offers: {
       '@type': 'Offer',
-      price: app.id === 'anify' ? '0' : '1.68',
+      price: app.id === 'aniset' ? '1.68' : '0',
       priceCurrency: 'USD',
-      availability: 'https://schema.org/InStock',
+      availability:
+        app.status === 'upcoming' || app.status === 'development'
+          ? 'https://schema.org/PreOrder'
+          : 'https://schema.org/InStock',
     },
     ...(app.playStoreLink && app.playStoreLink.toLowerCase() !== 'coming soon'
       ? { downloadUrl: app.playStoreLink }
@@ -250,6 +267,10 @@ export default function AppDetails() {
                     <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.3rem', color: '#f472b6', fontWeight: 600, fontSize: '0.85rem' }}>
                       <Clock size={14} /> Upcoming Launch
                     </div>
+                  ) : app.status === 'development' ? (
+                    <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', color: 'var(--color-positive)', fontWeight: 600, fontSize: '0.85rem' }}>
+                      <Hammer size={14} /> Active Development
+                    </div>
                   ) : avgRating !== null ? (
                     <>
                       <Star size={16} fill="currentColor" />
@@ -281,6 +302,16 @@ export default function AppDetails() {
                 {app.status === 'upcoming' && (
                   <span className="tech-badge">
                     <span className="status-dot" /> Play Store Target: {app.releaseDate || '25 December 2026'}
+                  </span>
+                )}
+                {app.status === 'development' && (
+                  <span className="tech-badge positive">
+                    <span className="status-dot" /> Stage: In Development
+                  </span>
+                )}
+                {app.packageName && (
+                  <span className="tech-badge font-mono">
+                    {app.packageName}
                   </span>
                 )}
               </div>
@@ -329,6 +360,39 @@ export default function AppDetails() {
                     }}
                   >
                     <Clock size={18} /> Google Play: {app.releaseDate || '25 December 2026'}
+                  </div>
+                </>
+              ) : app.status === 'development' ? (
+                <>
+                  {app.telegramLink && (
+                    <a
+                      href={app.telegramLink}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="btn btn-primary mobile-w-full"
+                      style={{ padding: '0.85rem 1.65rem', fontSize: '1rem', flex: '1 1 210px', justifyContent: 'center' }}
+                    >
+                      <Send size={18} /> Follow Dev Updates
+                    </a>
+                  )}
+                  <NavLink
+                    to="/roadmap"
+                    className="btn btn-secondary mobile-w-full"
+                    style={{ padding: '0.85rem 1.65rem', fontSize: '1rem', flex: '1 1 180px', justifyContent: 'center' }}
+                  >
+                    Roadmap Progress <ArrowRight size={16} />
+                  </NavLink>
+                  <div
+                    className="btn btn-secondary mobile-w-full"
+                    style={{
+                      padding: '0.85rem 1.65rem',
+                      fontSize: '1rem',
+                      flex: '1 1 210px',
+                      cursor: 'default',
+                      justifyContent: 'center',
+                    }}
+                  >
+                    <Clock size={18} /> Play Store: Coming Soon
                   </div>
                 </>
               ) : (
@@ -449,6 +513,53 @@ export default function AppDetails() {
           </div>
         )}
       </div>
+
+      {/* ── Active Development Banner ── */}
+      {app.status === 'development' && (
+        <div
+          className="app-card"
+          style={{
+            padding: '28px',
+            marginBottom: '40px',
+            position: 'relative',
+          }}
+        >
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '20px' }}>
+            <div style={{ flex: '1 1 360px', minWidth: 0 }}>
+              <div style={{ marginBottom: '10px', display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+                <span className="tech-badge positive">
+                  <span className="status-dot" /> Stage: In Development
+                </span>
+                {app.packageName && (
+                  <span className="tech-badge font-mono">{app.packageName}</span>
+                )}
+              </div>
+              <h2 style={{ fontSize: 'clamp(1.3rem, 3.5vw, 1.75rem)', margin: '0 0 8px 0', color: 'var(--text-primary)', fontWeight: 600 }}>
+                Currently in Active Development
+              </h2>
+              <p style={{ color: 'var(--text-secondary)', margin: 0, fontSize: '0.92rem', lineHeight: 1.65 }}>
+                {app.privacyPromise || `${app.name} is being built and tested ahead of its Google Play Store release.`}
+              </p>
+            </div>
+
+            <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
+              <NavLink to="/roadmap" className="btn btn-secondary">
+                View Roadmap <ArrowRight size={15} />
+              </NavLink>
+              {app.telegramLink && (
+                <a
+                  href={app.telegramLink}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="btn btn-primary"
+                >
+                  <Send size={14} /> Telegram Updates
+                </a>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* ── Upcoming Launch Countdown Banner ── */}
       {app.status === 'upcoming' && (
@@ -963,7 +1074,7 @@ export default function AppDetails() {
       <div style={{ marginBottom: 'clamp(2.5rem, 6vw, 4rem)' }}>
         <h2 style={{ marginBottom: '1.5rem', fontSize: 'clamp(1.35rem, 4vw, 1.85rem)' }}>Ratings & Reviews</h2>
 
-        {app.status === 'upcoming' ? (
+        {app.status === 'upcoming' || app.status === 'development' ? (
           <div
             className="glass-panel responsive-panel"
             style={{
@@ -980,21 +1091,29 @@ export default function AppDetails() {
                 width: '54px',
                 height: '54px',
                 borderRadius: '50%',
-                backgroundColor: 'rgba(236, 72, 153, 0.12)',
+                backgroundColor: app.status === 'development' ? 'var(--color-positive-bg)' : 'rgba(236, 72, 153, 0.12)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                border: '1px solid rgba(236, 72, 153, 0.3)',
+                border: app.status === 'development' ? '1px solid var(--color-positive-border)' : '1px solid rgba(236, 72, 153, 0.3)',
               }}
             >
-              <Clock color="#f472b6" size={26} />
+              {app.status === 'development' ? (
+                <Hammer color="var(--color-positive)" size={24} />
+              ) : (
+                <Clock color="#f472b6" size={26} />
+              )}
             </div>
             <div>
               <h3 style={{ margin: '0 0 0.5rem 0', fontSize: '1.25rem', color: 'var(--text-primary)' }}>
-                Releasing on Google Play — {app.releaseDate || '25 December 2026'}
+                {app.status === 'development'
+                  ? 'In Development — Google Play Coming Soon'
+                  : `Releasing on Google Play — ${app.releaseDate || '25 December 2026'}`}
               </h3>
               <p style={{ margin: 0, color: 'var(--text-secondary)', fontSize: '0.95rem', maxWidth: '580px', lineHeight: 1.6 }}>
-                {app.name} is currently in final testing and polish. User ratings and reviews will open immediately upon public launch on Google Play.
+                {app.status === 'development'
+                  ? `${app.name} is currently in active development and pre-launch compliance testing. User ratings and reviews will open once published on Google Play.`
+                  : `${app.name} is currently in final testing and polish. User ratings and reviews will open immediately upon public launch on Google Play.`}
               </p>
             </div>
             {app.telegramLink && (
@@ -1005,7 +1124,7 @@ export default function AppDetails() {
                 className="btn btn-primary mobile-w-full"
                 style={{ marginTop: '0.5rem', padding: '0.75rem 1.4rem', justifyContent: 'center' }}
               >
-                <Send size={16} /> Join Early Beta Discussion on Telegram
+                <Send size={16} /> Join Development Updates on Telegram
               </a>
             )}
           </div>

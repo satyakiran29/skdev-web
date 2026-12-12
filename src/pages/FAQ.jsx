@@ -77,6 +77,12 @@ const faqs = [
   },
   {
     category: 'Apps & Widgets',
+    question: 'What is Pockio and does it work completely offline?',
+    answer:
+      'Pockio (com.skdev.pockio) is an upcoming free, ad-free expense, budget, and subscription tracker currently in development. It strips android.permission.INTERNET via manifest merge rules so ledger data, on-device ML Kit receipt/UPI OCR, 9 customizable Material You widgets, 18-language formatting, and AES-256-GCM JSON backups stay 100% private on your phone with zero login.',
+  },
+  {
+    category: 'Apps & Widgets',
     question: 'Does Gwalls require an internet connection?',
     answer:
       'Yes, Gwalls loads wallpapers from a curated online collection, so an internet connection is required to browse and download. Note that Gwalls is now discontinued.',
