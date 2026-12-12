@@ -5,6 +5,8 @@ import AppCard from '../components/AppCard';
 import { appsData } from '../data/appsData';
 import SEO from '../components/SEO';
 import OfficialInfographic from '../components/OfficialInfographic';
+import YouTubeSection from '../components/YouTubeSection';
+import YouTubeIcon from '../components/YouTubeIcon';
 import skdevbanner from '../assets/skdev-banner.webp';
 
 const InstagramIcon = ({ size = 15 }) => (
@@ -31,6 +33,7 @@ const ORG_JSONLD = {
         'https://t.me/skdev_chat',
         'https://t.me/skdev1',
         'https://www.instagram.com/skdev29/',
+        'https://www.youtube.com/@skdevstudiohq',
       ],
       jobTitle: 'Indie Android App Developer',
       description:
@@ -183,6 +186,20 @@ export default function Home() {
           >
             <InstagramIcon size={14} /> Instagram
           </a>
+          <a
+            href="https://www.youtube.com/@skdevstudiohq"
+            target="_blank"
+            rel="noreferrer"
+            className="btn btn-secondary"
+            style={{
+              height: '34px',
+              padding: '0 12px',
+              fontSize: '0.8rem',
+              color: 'var(--text-secondary)',
+            }}
+          >
+            <YouTubeIcon size={14} style={{ color: '#ef4444' }} /> YouTube
+          </a>
         </div>
       </section>
 
@@ -232,6 +249,9 @@ export default function Home() {
           ))}
         </div>
       </section>
+
+      {/* YouTube Trailers & Videos Showcase */}
+      <YouTubeSection />
 
       {/* Official vs Modded App Education Infographic */}
       <OfficialInfographic />

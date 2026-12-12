@@ -95,7 +95,7 @@ export default function Roadmap() {
   const roadmapItems = [
     {
       id: 1,
-      title: 'Anify 1.1.6 — Under Development',
+      title: 'Anify v1.1.7 — Under Development',
       targetApp: 'Anify',
       category: 'in-progress',
       categoryLabel: 'Under Development',
@@ -181,8 +181,8 @@ export default function Roadmap() {
     <div className="container animate-fade-in" style={{ paddingTop: '48px', paddingBottom: '64px' }}>
       <SEO
         title="Developer Journey & Public Roadmap"
-        description="Explore the evolution of SKDev and track live development sprints for Anify 1.1.6, Aniset 2.0, Aniset Pro, and Milky Launcher."
-        keywords="skdev roadmap, anify 1.1.6, aniset 2.0, aniset pro, milky launcher, android indie developer, android widgets development, transparent indie dev"
+        description="Explore the evolution of SKDev and track live development sprints for Anify v1.1.7, Aniset 2.0, Aniset Pro, and Milky Launcher."
+        keywords="skdev roadmap, anify 1.1.7, aniset 2.0, aniset pro, milky launcher, android indie developer, android widgets development, transparent indie dev"
         canonical="/roadmap"
         image={skdevbanner}
         jsonLd={roadmapJsonLd}
@@ -224,7 +224,7 @@ export default function Roadmap() {
                 Active sprint progress and planned features.
               </p>
               <span className="tech-badge">
-                <Clock size={11} /> Updated: November 23, 2026 at 12:49 PM IST
+                <Clock size={11} /> Updated: December 13, 2026 at 12:45 AM IST
               </span>
             </div>
           </div>

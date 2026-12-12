@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
-import { Play, Mail, Heart, Menu, X, Send, Grid, Compass, HelpCircle, ChevronRight, Briefcase } from 'lucide-react';
+import { Play, Mail, Heart, Menu, X, Send, Grid, Compass, HelpCircle, ChevronRight, Briefcase, Film } from 'lucide-react';
+import YouTubeIcon from './YouTubeIcon';
 import heroLogo from '../assets/hero.webp';
 
 const InstagramIcon = ({ size = 16 }) => (
@@ -62,6 +63,7 @@ export default function Header() {
 
   const navLinks = [
     { to: '/apps', label: 'Apps', icon: <Grid size={16} /> },
+    { to: '/videos', label: 'Videos', icon: <Film size={16} /> },
     { to: '/roadmap', label: 'Roadmap', icon: <Compass size={16} /> },
     { to: '/freelance', label: 'Freelance', icon: <Briefcase size={16} /> },
     { to: '/faq', label: 'FAQ', icon: <HelpCircle size={16} /> },
@@ -183,6 +185,15 @@ export default function Header() {
                 <InstagramIcon size={15} />
               </a>
               <a
+                href="https://www.youtube.com/@skdevstudiohq"
+                target="_blank"
+                rel="noreferrer"
+                className="btn-icon"
+                title="YouTube (@skdevstudiohq)"
+              >
+                <YouTubeIcon size={16} />
+              </a>
+              <a
                 href="mailto:satyakiran296@gmail.com"
                 className="btn-icon"
                 title="Email"
@@ -269,6 +280,7 @@ export default function Header() {
             <div
               style={{
                 display: 'flex',
+                flexWrap: 'wrap',
                 gap: '8px',
                 paddingTop: '12px',
                 marginTop: '4px',
@@ -280,7 +292,7 @@ export default function Header() {
                 target="_blank"
                 rel="noreferrer"
                 className="btn btn-secondary"
-                style={{ flex: 1, height: '36px', fontSize: '0.8rem', padding: '0 8px' }}
+                style={{ flex: '1 1 calc(50% - 4px)', height: '36px', fontSize: '0.8rem', padding: '0 8px' }}
               >
                 <Play size={14} /> Play
               </a>
@@ -289,14 +301,23 @@ export default function Header() {
                 target="_blank"
                 rel="noreferrer"
                 className="btn btn-secondary"
-                style={{ flex: 1, height: '36px', fontSize: '0.8rem', padding: '0 8px' }}
+                style={{ flex: '1 1 calc(50% - 4px)', height: '36px', fontSize: '0.8rem', padding: '0 8px' }}
               >
                 <Send size={14} /> Updates
               </a>
               <a
+                href="https://www.youtube.com/@skdevstudiohq"
+                target="_blank"
+                rel="noreferrer"
+                className="btn btn-secondary"
+                style={{ flex: '1 1 calc(50% - 4px)', height: '36px', fontSize: '0.8rem', padding: '0 8px' }}
+              >
+                <YouTubeIcon size={14} style={{ color: '#ef4444' }} /> YouTube
+              </a>
+              <a
                 href="mailto:satyakiran296@gmail.com"
                 className="btn btn-secondary"
-                style={{ flex: 1, height: '36px', fontSize: '0.8rem', padding: '0 8px' }}
+                style={{ flex: '1 1 calc(50% - 4px)', height: '36px', fontSize: '0.8rem', padding: '0 8px' }}
               >
                 <Mail size={14} /> Email
               </a>

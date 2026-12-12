@@ -1,6 +1,7 @@
 import React from 'react';
 import { NavLink } from 'react-router-dom';
 import { Play, Mail, Send, MessageCircle, Clock, Heart } from 'lucide-react';
+import YouTubeIcon from './YouTubeIcon';
 import heroLogo from '../assets/hero.webp';
 
 const InstagramIcon = ({ size = 15 }) => (
@@ -64,6 +65,7 @@ export default function Footer() {
             </div>
             <NavLink to="/" style={{ fontSize: '0.875rem', color: 'var(--text-secondary)' }}>Home</NavLink>
             <NavLink to="/apps" style={{ fontSize: '0.875rem', color: 'var(--text-secondary)' }}>Apps</NavLink>
+            <NavLink to="/videos" style={{ fontSize: '0.875rem', color: 'var(--text-secondary)' }}>Videos</NavLink>
             <NavLink to="/roadmap" style={{ fontSize: '0.875rem', color: 'var(--text-secondary)' }}>Roadmap</NavLink>
             <NavLink to="/freelance" style={{ fontSize: '0.875rem', color: 'var(--text-secondary)' }}>Freelance</NavLink>
             <NavLink to="/faq" style={{ fontSize: '0.875rem', color: 'var(--text-secondary)' }}>FAQ</NavLink>
@@ -108,6 +110,14 @@ export default function Footer() {
               <InstagramIcon size={15} /> Instagram
             </a>
             <a
+              href="https://www.youtube.com/@skdevstudiohq"
+              target="_blank"
+              rel="noreferrer"
+              style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', fontSize: '0.875rem', color: 'var(--text-secondary)' }}
+            >
+              <YouTubeIcon size={15} style={{ color: '#ef4444' }} /> YouTube
+            </a>
+            <a
               href="mailto:satyakiran296@gmail.com"
               style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', fontSize: '0.875rem', color: 'var(--text-secondary)' }}
             >
@@ -136,7 +146,7 @@ export default function Footer() {
           &copy; {new Date().getFullYear()} SKDev. All rights reserved.
         </div>
         <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }} className="font-mono tabular-nums">
-          <Clock size={12} /> Last updated: November 23, 2026 at 12:49 PM IST
+          <Clock size={12} /> Last updated: December 13, 2026 at 12:45 AM IST
         </div>
       </div>
     </footer>

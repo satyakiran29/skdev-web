@@ -55,6 +55,19 @@ const routes = [
     alt: 'Milky Launcher — Dark, quiet, and out of the way',
     card: 'summary_large_image',
   },
+  {
+    path: 'videos',
+    title: 'Trailers & Videos — SkDev Studio on YouTube | SKDev',
+    description: 'Watch official app trailers, intro showcases, and feature walkthroughs for Anify, Milky Launcher, and Aniset on @skdevstudiohq.',
+    keywords: 'skdev youtube, skdevstudiohq, milky launcher trailer, anify video showcase, aniset showcase, android app trailers',
+    canonical: `${BASE_URL}/videos`,
+    image: `${BASE_URL}/android-chrome-512x512.png`,
+    imageType: 'image/png',
+    width: '512',
+    height: '512',
+    alt: 'SkDev Studio — Trailers & App Videos',
+    card: 'summary_large_image',
+  },
 ];
 
 for (const route of routes) {

@@ -1,7 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
-import { useParams, Navigate } from 'react-router-dom';
+import { useParams, Navigate, NavLink } from 'react-router-dom';
 import { appsData } from '../data/appsData';
+import YouTubeIcon from '../components/YouTubeIcon';
+import VideoTheaterPlayer from '../components/VideoTheaterPlayer';
+import { YOUTUBE_CHANNEL } from '../data/youtubeData';
 import {
   Download,
   Star,
@@ -802,6 +805,70 @@ export default function AppDetails() {
               </div>
             ))}
           </div>
+        </div>
+      )}
+
+      {/* ── Trailers & Video Showcase Card ── */}
+      {app.id !== 'gwalls' && (
+        <div style={{ marginBottom: 'clamp(2.5rem, 6vw, 4rem)' }}>
+          {app.youtubeVideo ? (
+            <VideoTheaterPlayer video={app.youtubeVideo} />
+          ) : (
+            <div
+              className="app-card"
+              style={{
+                padding: '20px 24px',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                flexWrap: 'wrap',
+                gap: '16px',
+              }}
+            >
+              <div style={{ display: 'flex', alignItems: 'center', gap: '14px', minWidth: 0, flex: '1 1 260px' }}>
+                <div
+                  style={{
+                    width: '42px',
+                    height: '42px',
+                    borderRadius: '10px',
+                    backgroundColor: 'var(--bg-raised)',
+                    border: '1px solid var(--border-subtle)',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    color: '#ef4444',
+                    flexShrink: 0,
+                  }}
+                >
+                  <YouTubeIcon size={20} />
+                </div>
+                <div style={{ minWidth: 0 }}>
+                  <h3 style={{ margin: '0 0 4px 0', fontSize: '1.02rem', fontWeight: 600, color: 'var(--text-primary)' }}>
+                    Trailers &amp; Walkthroughs on YouTube
+                  </h3>
+                  <p style={{ margin: 0, fontSize: '0.85rem', color: 'var(--text-secondary)', lineHeight: 1.5 }}>
+                    Watch intro videos and upcoming release trailers on {YOUTUBE_CHANNEL.handle}.
+                  </p>
+                </div>
+              </div>
+
+              <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+                <NavLink to="/videos" className="btn btn-secondary" style={{ height: '36px', fontSize: '0.825rem' }}>
+                  Open Videos Hub
+                </NavLink>
+                <a
+                  href={YOUTUBE_CHANNEL.subscribeUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="btn btn-primary"
+                  style={{ height: '36px', fontSize: '0.825rem' }}
+                >
+                  <YouTubeIcon size={14} style={{ color: '#dc2626' }} />
+                  Subscribe
+                </a>
+              </div>
+            </div>
+          )}
         </div>
       )}
 
