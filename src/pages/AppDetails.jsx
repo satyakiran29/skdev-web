@@ -923,7 +923,27 @@ export default function AppDetails() {
       {app.id !== 'gwalls' && (
         <div style={{ marginBottom: 'clamp(2.5rem, 6vw, 4rem)' }}>
           {app.youtubeVideo ? (
-            <VideoTheaterPlayer video={app.youtubeVideo} />
+            <>
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1.25rem', flexWrap: 'wrap', gap: '0.5rem' }}>
+                <h2 style={{ margin: 0, display: 'flex', alignItems: 'center', gap: '0.55rem', fontSize: 'clamp(1.35rem, 4vw, 1.85rem)' }}>
+                  <YouTubeIcon size={22} style={{ color: '#ef4444' }} /> Official Trailer
+                </h2>
+                <NavLink
+                  to="/videos"
+                  style={{
+                    fontSize: '0.85rem',
+                    color: 'var(--accent-primary)',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '0.35rem',
+                    fontWeight: 500,
+                  }}
+                >
+                  All videos <ArrowRight size={14} />
+                </NavLink>
+              </div>
+              <VideoTheaterPlayer video={app.youtubeVideo} />
+            </>
           ) : (
             <div
               className="app-card"

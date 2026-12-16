@@ -19,6 +19,17 @@ export const YOUTUBE_CHANNEL = {
  */
 export const SEED_VIDEOS = [
   {
+    id: 'SYLuK1gD-h8',
+    title: 'Anify: Free Android App for Widgets, 290+ Wallpapers & Life Calendar',
+    category: 'Trailers',
+    publishedAt: '2026-12-15T17:24:12Z',
+    description:
+      'Anify gives your Android phone 25 native home screen widgets, 290+ wallpapers, Life Calendar, Creative Lab auto-rotation, Focus Lock, and Sticker Studio (990+ packs).',
+    watchUrl: 'https://www.youtube.com/watch?v=SYLuK1gD-h8',
+    appLink: '/apps/anify',
+    appLabel: 'Explore Anify',
+  },
+  {
     id: 'icW3zVSz-0w',
     title: 'Welcome to SkDev - Intro',
     category: 'Intro',
@@ -69,7 +80,7 @@ export const UPCOMING_TRAILERS = [
   },
 ];
 
-const CACHE_KEY = 'skdev_youtube_feed_v1';
+const CACHE_KEY = 'skdev_youtube_feed_v2';
 const CACHE_TTL_MS = 10 * 60 * 1000;
 
 export function getThumbnailUrl(videoId, quality = 'maxresdefault') {

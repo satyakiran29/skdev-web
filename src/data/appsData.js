@@ -45,6 +45,15 @@ export const appsData = [
     icon: anifyIcon,
     playStoreLink: "https://play.google.com/store/apps/details?id=com.skdev.anify",
     websiteLink: "https://anify.psatyakiran.in/",
+    youtubeVideo: {
+      id: "SYLuK1gD-h8",
+      title: "Anify: Free Android App for Widgets, 290+ Wallpapers & Life Calendar",
+      category: "Trailers",
+      publishedAt: "2026-12-15T17:24:12Z",
+      description:
+        "Watch the official Anify trailer featuring 25 native widgets, 290+ wallpapers, Life Calendar, Creative Lab auto-rotation, Focus Lock, and Sticker Studio.",
+      watchUrl: "https://www.youtube.com/watch?v=SYLuK1gD-h8",
+    },
     highlights: [
       "Sticker Studio: Telegram to WhatsApp conversion and 1-tap export",
       "Ready-to-use widgets (no companion app required)",

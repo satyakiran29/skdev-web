@@ -146,7 +146,7 @@ export default function Footer() {
           &copy; {new Date().getFullYear()} SKDev. All rights reserved.
         </div>
         <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }} className="font-mono tabular-nums">
-          <Clock size={12} /> Last updated: December 13, 2026 at 12:48 AM IST
+          <Clock size={12} /> Last updated: December 16, 2026 at 04:28 PM IST
         </div>
       </div>
     </footer>
